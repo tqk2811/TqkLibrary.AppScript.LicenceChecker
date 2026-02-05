@@ -1,0 +1,1 @@
+# TqkLibrary.AppScript.LicenceChecker
