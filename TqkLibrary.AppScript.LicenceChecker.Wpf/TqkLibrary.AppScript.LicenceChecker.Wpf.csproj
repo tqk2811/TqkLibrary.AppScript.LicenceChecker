@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net8.0-windows10.0.17763.0</TargetFrameworks>
+		<LangVersion>12.0</LangVersion>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PathMap>$(MSBuildProjectDirectory)=$(MSBuildProjectName)</PathMap>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="TqkLibrary.AutoGrid" Version="1.2.29" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\TqkLibrary.AppScript.LicenceChecker\TqkLibrary.AppScript.LicenceChecker.csproj" />
+	</ItemGroup>
+
+</Project>
