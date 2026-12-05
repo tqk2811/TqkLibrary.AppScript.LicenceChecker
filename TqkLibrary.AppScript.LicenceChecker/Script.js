@@ -49,8 +49,8 @@ function Register(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
   let userRow = lastRow + 1;
-  sheet.getRange(`A${userRow}`).setNumberFormat("@").setValue(username);
-  sheet.getRange(`B${userRow}`).setNumberFormat("@").setValue(password);
+  users.getRange(`A${userRow}`).setNumberFormat("@").setValue(username);
+  users.getRange(`B${userRow}`).setNumberFormat("@").setValue(password);
 
   let lastCol = users.getLastColumn();
   let permisionNames = users.getRange(2, 3, 1, lastCol - 3 + 1).getValues().flat()//C2 => {lastCol} 2

@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] `Register` ghi username/password vào sheet active, không phải sheet `Users`
-
-- **Vấn đề**: dùng `sheet.getRange(...)` (`sheet` là Spreadsheet; A1 notation không kèm tên sheet nên lấy sheet đầu/active) thay vì `users.getRange(...)`, trong khi `lastRow` và checkbox lại tính trên `users`.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker/Script.js:52-53`
-- **Vì sao**: sheet `Users` không phải sheet đầu thì tài khoản ghi nhầm chỗ, đăng ký báo thành công nhưng không đăng nhập được.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] Mật khẩu lưu và so sánh dạng plaintext
 
 - **Vấn đề**: password ghi thẳng vào cột B và so sánh `password !== cellPasswordValue`; không hash, không giới hạn số lần thử.
