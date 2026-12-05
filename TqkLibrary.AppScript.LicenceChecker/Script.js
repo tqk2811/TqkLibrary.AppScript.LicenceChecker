@@ -43,7 +43,7 @@ function Register(e) {
   let lastRow = users.getLastRow();
   let usernames = users.getRange(`A3:A${lastRow}`).getValues().flat();
   let index = usernames.indexOf(username);
-  if (index > 0) {
+  if (index >= 0) {
     return ContentService
       .createTextOutput(JSON.stringify({ success: false, message: "User đã đăng ký rồi" }))
       .setMimeType(ContentService.MimeType.JSON);

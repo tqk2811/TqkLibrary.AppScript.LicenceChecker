@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] `Register` cho đăng ký trùng user ở dòng đầu tiên
-
-- **Vấn đề**: kiểm `if (index > 0)` thay vì `index >= 0`; user ở dòng 3 (index 0) đăng ký lại vẫn qua và bị thêm dòng mới.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker/Script.js:46`
-- **Vì sao**: trùng tài khoản; `Verify` chỉ dùng dòng đầu tìm thấy nên dữ liệu lệch.
-- **Ngày ghi**: 2026-11-30
-
 ### [Cao] `Register` ghi username/password vào sheet active, không phải sheet `Users`
 
 - **Vấn đề**: dùng `sheet.getRange(...)` (`sheet` là Spreadsheet; A1 notation không kèm tên sheet nên lấy sheet đầu/active) thay vì `users.getRange(...)`, trong khi `lastRow` và checkbox lại tính trên `users`.
