@@ -14,9 +14,3 @@
 - **Vì sao**: hai request cùng lúc ghi đè cùng một dòng hoặc tạo trùng user.
 - **Ngày ghi**: 2026-11-30
 
-### [Thấp] `RequestAsync` không dispose `HttpResponseMessage` đầu tiên
-
-- **Vấn đề**: response POST (302) không nằm trong `using`.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker/AppScriptApi.cs:49-63`
-- **Vì sao**: giữ kết nối lâu hơn cần thiết.
-- **Ngày ghi**: 2026-11-30

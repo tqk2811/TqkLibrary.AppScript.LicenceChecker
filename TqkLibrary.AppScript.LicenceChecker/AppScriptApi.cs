@@ -46,7 +46,7 @@ namespace TqkLibrary.AppScript.LicenceChecker
 
         async Task<BaseResponse> RequestAsync(PostData postData, CancellationToken cancellationToken = default)
         {
-            HttpResponseMessage httpResponseMessage = await Build()
+            using HttpResponseMessage httpResponseMessage = await Build()
                .WithUrlPostJson(_apiUrl, postData)
                .ExecuteAsync(cancellationToken);
             if (httpResponseMessage.Headers.Location is not null)
