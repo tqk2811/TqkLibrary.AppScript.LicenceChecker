@@ -14,13 +14,6 @@
 - **Vì sao**: hai request cùng lúc ghi đè cùng một dòng hoặc tạo trùng user.
 - **Ngày ghi**: 2026-11-30
 
-### [Thấp] Nút đăng nhập/đăng ký không chặn bấm lặp khi đang gửi
-
-- **Vấn đề**: handler `async` chỉ đổi `Cursor`, không disable nút/Enter; bấm nhiều lần gửi nhiều request song song.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker.Wpf/LoginHelper.cs:37-70,74-102`
-- **Vì sao**: request thừa, MessageBox lặp, `Close()` gọi nhiều lần.
-- **Ngày ghi**: 2026-11-30
-
 ### [Thấp] `RequestAsync` không dispose `HttpResponseMessage` đầu tiên
 
 - **Vấn đề**: response POST (302) không nằm trong `using`.

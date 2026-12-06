@@ -42,8 +42,11 @@ namespace TqkLibrary.AppScript.LicenceChecker.Wpf
             using AppScriptApi spreadsheetsChecker = new AppScriptApi(apiUrl, socketsHttpHandler);
             LoginWindow loginWindow = new LoginWindow(savedAccount);
             savedAccount = null;
+            bool isLoginBusy = false;
             loginWindow.OnLogin += async (account) =>
             {
+                if (isLoginBusy) return;
+                isLoginBusy = true;
                 try
                 {
                     loginWindow.Cursor = Cursors.Wait;
@@ -73,14 +76,18 @@ namespace TqkLibrary.AppScript.LicenceChecker.Wpf
                 }
                 finally
                 {
+                    isLoginBusy = false;
                     loginWindow.Cursor = null;
                 }
             };
             loginWindow.OnRegisterClick += () =>
             {
                 RegisterWindow registerWindow = new RegisterWindow();
+                bool isRegisterBusy = false;
                 registerWindow.OnRegister += async (account) =>
                 {
+                    if (isRegisterBusy) return;
+                    isRegisterBusy = true;
                     try
                     {
                         registerWindow.Cursor = Cursors.Wait;
@@ -105,6 +112,7 @@ namespace TqkLibrary.AppScript.LicenceChecker.Wpf
                     }
                     finally
                     {
+                        isRegisterBusy = false;
                         registerWindow.Cursor = null;
                     }
                 };
