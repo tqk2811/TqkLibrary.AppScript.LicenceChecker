@@ -7,10 +7,3 @@
 - **Vì sao**: ai xem được sheet là có toàn bộ mật khẩu; endpoint public dễ bị dò mật khẩu.
 - **Ngày ghi**: 2026-11-30
 
-### [Thấp] Đăng ký không khoá đồng thời
-
-- **Vấn đề**: `Register` đọc danh sách rồi ghi `lastRow + 1` không dùng `LockService`.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker/Script.js:43-53`
-- **Vì sao**: hai request cùng lúc ghi đè cùng một dòng hoặc tạo trùng user.
-- **Ngày ghi**: 2026-11-30
-

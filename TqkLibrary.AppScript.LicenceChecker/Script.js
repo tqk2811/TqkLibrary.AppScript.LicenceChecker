@@ -17,9 +17,9 @@ function doPost(e) {
 
   switch (action) {
     case "register":
-      return Register(e);
+      return WithLock(() => Register(e));
     case "changePass":
-      return ChangePass(e);
+      return WithLock(() => ChangePass(e));
     case "verify":
       return Verify(e);
 
@@ -27,6 +27,16 @@ function doPost(e) {
       return ContentService
         .createTextOutput(JSON.stringify({ success: false, message: "unknow command" }))
         .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+// Serialize writers so concurrent register/changePass requests cannot read the same lastRow
+function WithLock(fn) {
+  let lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    return fn();
+  } finally {
+    lock.releaseLock();
   }
 }
 function Register(e) {
