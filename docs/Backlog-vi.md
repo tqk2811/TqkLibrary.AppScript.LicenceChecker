@@ -7,13 +7,6 @@
 - **Vì sao**: ai xem được sheet là có toàn bộ mật khẩu; endpoint public dễ bị dò mật khẩu.
 - **Ngày ghi**: 2026-11-30
 
-### [Vừa] `DisableFindIpV6` rò socket khi connect lỗi và bỏ qua cancellation
-
-- **Vấn đề**: `socket.ConnectAsync(host, port)` không truyền `cancellationToken`; exception thì `Socket` không được `Dispose`.
-- **Vị trí**: `TqkLibrary.AppScript.LicenceChecker.Wpf/LoginHelper.cs:22-27`
-- **Vì sao**: timeout/huỷ của HttpClient không cắt được kết nối đang treo; rò handle khi mạng lỗi.
-- **Ngày ghi**: 2026-11-30
-
 ### [Thấp] Đăng ký không khoá đồng thời
 
 - **Vấn đề**: `Register` đọc danh sách rồi ghi `lastRow + 1` không dùng `LockService`.
